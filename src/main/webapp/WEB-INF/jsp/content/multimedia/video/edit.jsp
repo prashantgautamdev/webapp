@@ -18,8 +18,16 @@
             </c:if>
         </video>
 
-        <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/poster-image' />" method="POST">
+        <form:form modelAttribute="video">
+            <tag:formErrors modelAttribute="video" />
+
             <div class="row">
+                <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
+                <div class="input-field col s12">
+                    <form:label path="title" cssErrorClass="error">Title</form:label>
+                    <form:input path="title" cssErrorClass="error" />
+                </div>
+                
                 <div class="input-field col s12">
                     <select id="posterImage" name="posterImage">
                         <option value="">-- Select --</option>
@@ -28,51 +36,6 @@
                         </c:forEach>
                     </select>
                     <label for="posterImage">Poster image</label>
-                </div>
-                <div class="col s12">
-                    <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                        Save poster image
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/subtitles' />" method="POST" enctype="multipart/form-data">
-            <div class="row">
-                <c:if test="${isSubtitlesFileInvalid}">
-                    <div class="col s12 red-text">
-                        The file is not a valid WebVTT file (UTF-8, at most 1 MB, with at least one cue).
-                    </div>
-                </c:if>
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>Subtitles (VTT)</span>
-                        <input name="subtitlesFile" type="file" accept=".vtt" required />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                </div>
-                <div class="col s12">
-                    <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                        Save subtitles
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <form:form modelAttribute="video" enctype="multipart/form-data">
-            <tag:formErrors modelAttribute="video" />
-
-            <div class="row">
-                <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
-                <form:hidden path="videoFormat" value="${video.videoFormat}" />
-                <form:hidden path="contentType" value="${video.contentType}" />
-                <input type="hidden" name="posterImage" value="${video.posterImage.id}" />
-                
-                <div class="input-field col s12">
-                    <form:label path="title" cssErrorClass="error">Title</form:label>
-                    <form:input path="title" cssErrorClass="error" />
                 </div>
                 
                 <div class="input-field col s12">
@@ -91,6 +54,11 @@
                     <form:input path="attributionUrl" cssErrorClass="error" type="url" />
                 </div>
                 
+                <div class="input-field col s12">
+                    <form:label path="subtitles" cssErrorClass="error">Subtitles (WebVTT)</form:label>
+                    <form:textarea path="subtitles" cssClass="materialize-textarea" cssErrorClass="materialize-textarea error" />
+                </div>
+
                 <div class="col s12 m6">
                     <blockquote>
                         What <i>literacy</i> skill(s) does the content teach?
@@ -143,15 +111,6 @@
                     </c:forEach>
                 </div>
                 
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>File (M4V/MP4/MOV)</span>
-                        <input name="bytes" type="file" />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                </div>
             </div>
 
             <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
